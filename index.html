@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live HTML WYSIWYG Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">HTML ↔ WYSIWYG</p>
+      <h1>Live editing playground</h1>
+      <p class="lede">Type or paste HTML on the right to render it instantly on the left, or design visually in the rich editor to see the updated markup.</p>
+    </div>
+    <div class="actions">
+      <button id="reset-example" type="button" class="ghost">Reset example</button>
+      <button id="clear-all" type="button" class="primary">Clear everything</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor-pane">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Rendered page</p>
+          <h2>WYSIWYG canvas</h2>
+          <p class="hint">Use the toolbar to style text or insert elements—changes appear immediately in the code view.</p>
+        </div>
+      </header>
+
+      <div class="toolbar" aria-label="Editing toolbar">
+        <button type="button" data-command="undo" title="Undo">↶</button>
+        <button type="button" data-command="redo" title="Redo">↷</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" data-command="bold" title="Bold">B</button>
+        <button type="button" data-command="italic" title="Italic">I</button>
+        <button type="button" data-command="underline" title="Underline">U</button>
+        <button type="button" data-command="strikeThrough" title="Strikethrough">S</button>
+        <button type="button" data-command="subscript" title="Subscript">x₂</button>
+        <button type="button" data-command="superscript" title="Superscript">x²</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" data-command="formatBlock" data-value="H2" title="Heading">H2</button>
+        <button type="button" data-command="formatBlock" data-value="P" title="Paragraph">P</button>
+        <button type="button" data-command="formatBlock" data-value="BLOCKQUOTE" title="Quote">“”</button>
+        <button type="button" data-command="insertHorizontalRule" title="Horizontal rule">―</button>
+        <button type="button" data-command="formatBlock" data-value="PRE" title="Code block">{ }</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" data-command="insertUnorderedList" title="Bulleted list">• List</button>
+        <button type="button" data-command="insertOrderedList" title="Numbered list">1. List</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" data-command="justifyLeft" title="Align left">⟸</button>
+        <button type="button" data-command="justifyCenter" title="Align center">⇔</button>
+        <button type="button" data-command="justifyRight" title="Align right">⟹</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" data-command="createLink" class="action" title="Insert link">Link</button>
+        <button type="button" data-command="insertImage" class="action" title="Insert image">Image</button>
+        <label class="color-swatch" title="Text color">
+          <input type="color" id="fore-color" value="#1d4ed8" aria-label="Text color" />
+          <span>A</span>
+        </label>
+        <label class="color-swatch" title="Background highlight">
+          <input type="color" id="back-color" value="#fef08a" aria-label="Background highlight" />
+          <span>▉</span>
+        </label>
+        <button type="button" data-command="removeFormat" class="ghost" title="Clear formatting">Clear</button>
+      </div>
+
+      <div id="editor" class="editor" contenteditable="true" aria-label="Editable content"></div>
+    </section>
+
+    <section class="panel code-pane">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Source</p>
+          <h2>HTML view</h2>
+          <p class="hint">Paste markup here—the left pane will render it. Edits you make visually will keep this code in sync.</p>
+        </div>
+      </header>
+      <textarea id="html-input" spellcheck="false" aria-label="HTML input"></textarea>
+      <div class="status-row">
+        <span id="status" role="status" aria-live="polite">Ready</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
