@@ -1,0 +1,405 @@
+:root {
+  --bg: #0f172a;
+  --panel: #0b1224;
+  --card: #0f172a;
+  --border: #1e293b;
+  --muted: #cbd5e1;
+  --bright: #e2e8f0;
+  --primary: #38bdf8;
+  --primary-strong: #0ea5e9;
+  --accent: #a78bfa;
+  --warning: #fcd34d;
+  --shadow: 0 20px 60px rgba(15, 23, 42, 0.55);
+  --toolbar: rgba(15, 23, 42, 0.8);
+  --button-bg: #11182b;
+  --button-hover: #152038;
+  --shell: #0b1224;
+  --input-bg: #0b1224;
+  --code: #e2e8f0;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --muted: #475569;
+  --bright: #0f172a;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --accent: #7c3aed;
+  --warning: #d97706;
+  --shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+  --toolbar: rgba(255, 255, 255, 0.9);
+  --button-bg: #f1f5f9;
+  --button-hover: #e2e8f0;
+  --shell: #f8fafc;
+  --input-bg: #ffffff;
+  --code: #0f172a;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.18), transparent 35%),
+    var(--bg);
+  color: var(--bright);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 1.75rem 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 75%, transparent) 75%, transparent 100%);
+  backdrop-filter: blur(8px);
+}
+
+.page-header h1 {
+  margin: 0.1rem 0;
+  font-size: clamp(1.65rem, 1.2rem + 1vw, 2.2rem);
+}
+
+.lede {
+  max-width: 780px;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: var(--bright);
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease,
+    box-shadow 120ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+button:hover {
+  background: var(--button-hover);
+  border-color: var(--primary);
+  color: white;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary {
+  background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 70%);
+  border-color: transparent;
+  color: #0b1224;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.35);
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--panel) 94%, transparent 0%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+}
+
+.panel-header {
+  padding: 1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel-header h2 {
+  margin: 0.15rem 0 0.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  color: var(--warning);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.preview-toggles {
+  display: inline-flex;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.preview-toggles button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.preview-toggles button.active {
+  background: var(--button-hover);
+  color: var(--bright);
+  border-color: var(--primary);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  background: var(--toolbar);
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.toolbar button,
+.toolbar label {
+  min-width: 42px;
+  text-align: center;
+}
+
+.toolbar button.action {
+  background: var(--button-hover);
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.divider {
+  width: 1px;
+  background: color-mix(in srgb, var(--bright) 20%, transparent);
+  margin: 0 0.25rem;
+}
+
+.color-swatch {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  color: var(--bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.color-swatch input {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.color-swatch span {
+  font-weight: 700;
+}
+
+.editor-shell {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 30% 10%, rgba(56, 189, 248, 0.05), transparent 35%),
+    radial-gradient(circle at 70% 25%, rgba(167, 139, 250, 0.1), transparent 30%),
+    var(--card);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.editor {
+  width: var(--preview-width, 100%);
+  max-width: 100%;
+  padding: 1.1rem;
+  line-height: 1.6;
+  font-size: 1rem;
+  background: var(--shell);
+  overflow: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 60px rgba(0, 0, 0, 0.22);
+  transition: width 200ms ease, box-shadow 200ms ease;
+}
+
+.editor:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.editor:empty:before {
+  content: "Start designing…";
+  color: var(--muted);
+}
+
+.editor img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.editor blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  color: var(--muted);
+  margin: 1rem 0;
+}
+
+.editor pre {
+  background: color-mix(in srgb, var(--border) 30%, transparent 0%);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+
+.editor ul,
+.editor ol {
+  padding-left: 1.5rem;
+}
+
+.code-pane textarea {
+  flex: 1;
+  background: var(--input-bg);
+  color: var(--code);
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  padding: 1rem;
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: none;
+  min-height: 350px;
+}
+
+.code-pane textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.status-row {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#status.success {
+  color: #34d399;
+}
+
+#status.warn {
+  color: #f43f5e;
+}
+
+@media (max-width: 960px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    position: static;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .editor-shell {
+    padding: 1rem;
+  }
+}
+
+:root[data-preview='tablet'] .editor {
+  --preview-width: min(840px, 100%);
+}
+
+:root[data-preview='mobile'] .editor {
+  --preview-width: min(420px, 100%);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+}
+
+:root[data-preview='desktop'] .editor {
+  --preview-width: 100%;
+}
+
+:root[data-theme='light'] .toolbar {
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+:root[data-theme='light'] .editor {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 16px 60px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] button:hover {
+  color: var(--bright);
+}
