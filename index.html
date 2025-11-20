@@ -14,6 +14,12 @@
       <p class="lede">Type or paste HTML on the right to render it instantly on the left, or design visually in the rich editor to see the updated markup.</p>
     </div>
     <div class="actions">
+      <div class="segmented" role="group" aria-label="Theme toggle">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">
+          <span class="icon">☀️</span>
+          <span class="label">Theme</span>
+        </button>
+      </div>
       <button id="reset-example" type="button" class="ghost">Reset example</button>
       <button id="clear-all" type="button" class="primary">Clear everything</button>
     </div>
@@ -26,6 +32,11 @@
           <p class="eyebrow">Rendered page</p>
           <h2>WYSIWYG canvas</h2>
           <p class="hint">Use the toolbar to style text or insert elements—changes appear immediately in the code view.</p>
+        </div>
+        <div class="preview-toggles" role="group" aria-label="Preview size">
+          <button type="button" data-preview="desktop" class="active">Desktop</button>
+          <button type="button" data-preview="tablet">Tablet</button>
+          <button type="button" data-preview="mobile">Mobile</button>
         </div>
       </header>
 
@@ -66,7 +77,9 @@
         <button type="button" data-command="removeFormat" class="ghost" title="Clear formatting">Clear</button>
       </div>
 
-      <div id="editor" class="editor" contenteditable="true" aria-label="Editable content"></div>
+      <div class="editor-shell">
+        <div id="editor" class="editor" contenteditable="true" aria-label="Editable content"></div>
+      </div>
     </section>
 
     <section class="panel code-pane">

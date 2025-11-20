@@ -10,7 +10,34 @@
   --accent: #a78bfa;
   --warning: #fcd34d;
   --shadow: 0 20px 60px rgba(15, 23, 42, 0.55);
+  --toolbar: rgba(15, 23, 42, 0.8);
+  --button-bg: #11182b;
+  --button-hover: #152038;
+  --shell: #0b1224;
+  --input-bg: #0b1224;
+  --code: #e2e8f0;
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --muted: #475569;
+  --bright: #0f172a;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --accent: #7c3aed;
+  --warning: #d97706;
+  --shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+  --toolbar: rgba(255, 255, 255, 0.9);
+  --button-bg: #f1f5f9;
+  --button-hover: #e2e8f0;
+  --shell: #f8fafc;
+  --input-bg: #ffffff;
+  --code: #0f172a;
+  color-scheme: light;
 }
 
 * {
@@ -22,9 +49,10 @@ body {
   min-height: 100vh;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 30%),
-    radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.2), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.18), transparent 35%),
     var(--bg);
   color: var(--bright);
+  transition: background 200ms ease, color 200ms ease;
 }
 
 .page-header {
@@ -36,8 +64,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 3;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.75) 75%, rgba(15, 23, 42, 0) 100%);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 75%, transparent) 75%, transparent 100%);
+  backdrop-filter: blur(8px);
 }
 
 .page-header h1 {
@@ -46,7 +75,7 @@ body {
 }
 
 .lede {
-  max-width: 720px;
+  max-width: 780px;
   margin: 0.25rem 0 0;
   color: var(--muted);
   line-height: 1.5;
@@ -57,22 +86,30 @@ body {
   gap: 0.5rem;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 button {
   border: 1px solid var(--border);
-  background: #11182b;
+  background: var(--button-bg);
   color: var(--bright);
-  padding: 0.5rem 0.75rem;
-  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease,
+    box-shadow 120ms ease;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 button:hover {
-  background: #152038;
+  background: var(--button-hover);
   border-color: var(--primary);
   color: white;
 }
@@ -86,6 +123,7 @@ button.primary {
   border-color: transparent;
   color: #0b1224;
   font-weight: 700;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.35);
 }
 
 button.ghost {
@@ -94,24 +132,28 @@ button.ghost {
 
 .workspace {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 1rem;
-  padding: 0 1.25rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.5rem;
 }
 
 .panel {
-  background: rgba(11, 18, 36, 0.95);
+  background: color-mix(in srgb, var(--panel) 94%, transparent 0%);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  min-height: 520px;
+  min-height: 540px;
 }
 
 .panel-header {
-  padding: 1rem 1.25rem 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .panel-header h2 {
@@ -132,16 +174,42 @@ button.ghost {
   font-size: 0.95rem;
 }
 
+.preview-toggles {
+  display: inline-flex;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.preview-toggles button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.preview-toggles button.active {
+  background: var(--button-hover);
+  color: var(--bright);
+  border-color: var(--primary);
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  background: var(--toolbar);
   position: sticky;
-  top: 70px;
+  top: 80px;
   z-index: 2;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  backdrop-filter: blur(6px);
 }
 
 .toolbar button,
@@ -151,22 +219,22 @@ button.ghost {
 }
 
 .toolbar button.action {
-  background: #152038;
-  border-color: #243654;
+  background: var(--button-hover);
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
 }
 
 .divider {
   width: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--bright) 20%, transparent);
   margin: 0 0.25rem;
 }
 
 .color-swatch {
   border: 1px solid var(--border);
-  background: #0f172a;
+  background: var(--card);
   padding: 0.35rem 0.5rem;
   border-radius: 10px;
-  color: #fff;
+  color: var(--bright);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -184,22 +252,36 @@ button.ghost {
   font-weight: 700;
 }
 
-.editor {
+.editor-shell {
   flex: 1;
-  padding: 1rem;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 30% 10%, rgba(56, 189, 248, 0.05), transparent 35%),
+    radial-gradient(circle at 70% 25%, rgba(167, 139, 250, 0.1), transparent 30%),
+    var(--card);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.editor {
+  width: var(--preview-width, 100%);
+  max-width: 100%;
+  padding: 1.1rem;
   line-height: 1.6;
   font-size: 1rem;
-  background: radial-gradient(circle at 25% 20%, rgba(56, 189, 248, 0.03), transparent 30%),
-    radial-gradient(circle at 70% 30%, rgba(167, 139, 250, 0.05), transparent 25%),
-    #0b1224;
+  background: var(--shell);
   overflow: auto;
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 60px rgba(0, 0, 0, 0.22);
+  transition: width 200ms ease, box-shadow 200ms ease;
 }
 
 .editor:focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 16%, transparent);
 }
 
 .editor:empty:before {
@@ -220,7 +302,7 @@ button.ghost {
 }
 
 .editor pre {
-  background: #111827;
+  background: color-mix(in srgb, var(--border) 30%, transparent 0%);
   padding: 0.75rem 1rem;
   border-radius: 12px;
   overflow: auto;
@@ -234,12 +316,12 @@ button.ghost {
 
 .code-pane textarea {
   flex: 1;
-  background: #0b1224;
-  color: #e2e8f0;
+  background: var(--input-bg);
+  color: var(--code);
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
   padding: 1rem;
   font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 0.95rem;
@@ -255,7 +337,7 @@ button.ghost {
 
 .status-row {
   padding: 0.75rem 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   display: flex;
   align-items: center;
   color: var(--muted);
@@ -267,14 +349,10 @@ button.ghost {
 }
 
 #status.warn {
-  color: #fca5a5;
+  color: #f43f5e;
 }
 
-@media (max-width: 800px) {
-  .toolbar {
-    position: static;
-  }
-
+@media (max-width: 960px) {
   .page-header {
     flex-direction: column;
     align-items: flex-start;
@@ -282,5 +360,46 @@ button.ghost {
 
   .actions {
     width: 100%;
+    justify-content: space-between;
   }
+
+  .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    position: static;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .editor-shell {
+    padding: 1rem;
+  }
+}
+
+:root[data-preview='tablet'] .editor {
+  --preview-width: min(840px, 100%);
+}
+
+:root[data-preview='mobile'] .editor {
+  --preview-width: min(420px, 100%);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+}
+
+:root[data-preview='desktop'] .editor {
+  --preview-width: 100%;
+}
+
+:root[data-theme='light'] .toolbar {
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+:root[data-theme='light'] .editor {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 16px 60px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] button:hover {
+  color: var(--bright);
 }

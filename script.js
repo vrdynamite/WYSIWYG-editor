@@ -6,6 +6,8 @@ const clearButton = document.querySelector('#clear-all');
 const toolbarButtons = Array.from(document.querySelectorAll('.toolbar [data-command]'));
 const foreColorPicker = document.querySelector('#fore-color');
 const backColorPicker = document.querySelector('#back-color');
+const themeToggle = document.querySelector('#theme-toggle');
+const previewButtons = Array.from(document.querySelectorAll('[data-preview]'));
 
 const defaultMarkup = `
   <h1>Build a fully functional, live WYSIWYG tool</h1>
@@ -126,12 +128,45 @@ function bindAutosize() {
   window.addEventListener('resize', resize);
 }
 
+function setTheme(nextTheme) {
+  document.documentElement.dataset.theme = nextTheme;
+  themeToggle.querySelector('.icon').textContent = nextTheme === 'light' ? '🌙' : '☀️';
+  themeToggle.setAttribute('aria-label', nextTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+}
+
+function bindThemeToggle() {
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  const initialTheme = prefersLight ? 'light' : 'dark';
+  setTheme(initialTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+  });
+}
+
+function setPreviewMode(mode) {
+  document.documentElement.dataset.preview = mode;
+  previewButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.preview === mode));
+}
+
+function bindPreviewToggles() {
+  previewButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      setPreviewMode(btn.dataset.preview);
+    })
+  );
+}
+
 function initialize() {
   bindToolbar();
   bindSync();
   bindUtilityButtons();
   bindAutosize();
+  bindThemeToggle();
+  bindPreviewToggles();
   htmlInput.value = defaultMarkup.trim();
+  setPreviewMode('desktop');
   updateEditorFromCode();
   autoSizeTextarea();
 }
